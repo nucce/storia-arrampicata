@@ -33,7 +33,7 @@ PEOPLE_ORDER = {
     2: 'albert-mummery alexander-burgener melchior-anderegg',
     3: 'tita-piaz angelo-dibona paul-preuss hans-dulfer emil-solleder willo-welzenbach emilio-comici mary-varale pierre-allain riccardo-cassin giusto-gervasutti anderl-heckmair',
     4: 'maurice-herzog lionel-terray gaston-rebuffat hermann-buhl walter-bonatti cesare-maestri rene-desmaison',
-    5: 'john-gill royal-robbins warren-harding reinhold-messner alessandro-gogna gian-piero-motti john-bachar gian-carlo-grassi',
+    5: 'john-gill royal-robbins warren-harding reinhold-messner alessandro-gogna gian-piero-motti john-bachar gian-carlo-grassi jacopo-merizzi',
     6: 'heinz-mariacher luisa-iovane manolo roberto-bassi patrick-edlinger jerry-moffatt renato-casarotto patrick-berhault wolfgang-gullich catherine-destivelle lynn-hill fratelli-huber chris-sharma hansjorg-auer alex-honnold tommy-caldwell adam-ondra margo-hayes',
 }
 MATERIALI = ['calzature', 'corde', 'protezioni', 'gradi', 'piccozze']
@@ -660,7 +660,7 @@ def main():
 
     # --- Home ---
     page = 'index.html'
-    write(page, SITE, "La storia dell'alpinismo e dell'arrampicata dal Monte Bianco (1786) al 9c: sei epoche, 52 protagonisti, materiali, discipline e linea del tempo.", '', home_html(page, people, order))
+    write(page, SITE, "La storia dell'alpinismo e dell'arrampicata dal Monte Bianco (1786) al 9c: sei epoche, 53 protagonisti, materiali, discipline e linea del tempo.", '', home_html(page, people, order))
 
     # --- Mappa del sito ---
     page = 'mappa-del-sito.html'
