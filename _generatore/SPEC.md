@@ -95,3 +95,13 @@ alpinismo-senza-guida, arrampicata-artificiale, arrampicata-libera, a-vista, ass
 - `BASE_URL` in build.py è l'indirizzo pubblico del sito: serve per `canonical`, anteprime social (Open Graph) e `sitemap.xml`. Se il sito cambia indirizzo (es. dominio proprio), va aggiornato lì.
 - Ogni pagina riceve title, description (dal `summary`), canonical, tag Open Graph con l'immagine `assets/og-image.png` e dati strutturati JSON-LD (WebSite in home, ProfilePage/Person per i protagonisti, WebPage altrove).
 - `sitemap.xml` è generata a ogni build con tutte le pagine.
+
+## Privacy
+
+Il sito non deve far scaricare al browser nulla da altri domini: ogni richiesta a un server esterno gli trasmette l'indirizzo IP del visitatore.
+- I caratteri sono ospitati in `assets/fonts/` (sorgente `_generatore/assets/fonts/` e `_generatore/assets/_fonts.css`, licenza SIL OFL, file `OFL-*.txt` accanto). Non reintrodurre Google Fonts o altri CDN.
+- `build.py` si ferma se una pagina carica script, fogli di stile, caratteri, immagini, video o iframe da altri domini (`check_external_resources`). I link `<a href>` verso le fonti sono ammessi.
+- Fotografie: copiarle nel sito, mai collegarle da altri server; verificare la licenza.
+- Video: anteprima locale e lettore caricato solo al clic (youtube-nocookie.com), da citare nell'informativa.
+- Statistiche di visita, moduli, commenti: solo strumenti senza cookie e senza terzi, oppure con consenso preventivo; in ogni caso aggiornare l'informativa privacy.
+- Cookie: nessuno. Unico dato salvato nel browser: la chiave `tema` in localStorage, scritta solo quando il visitatore sceglie il tema.

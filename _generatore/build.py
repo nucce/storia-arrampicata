@@ -197,9 +197,6 @@ def head_html(page, title, desc):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{jsonld(page, title, desc)}</script>
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="{p}assets/style.css">
 <script>try{{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
 </head>
@@ -350,11 +347,12 @@ def main():
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     with open(os.path.join(OUT, 'assets', 'style.css'), 'w', encoding='utf-8') as f:
-        for part in ('_proto.css', '_extra.css'):
+        for part in ('_fonts.css', '_proto.css', '_extra.css'):
             f.write(open(os.path.join(SRC, 'assets', part), encoding='utf-8').read() + '\n')
     shutil.copy(os.path.join(SRC, 'README-website.md'), os.path.join(OUT, 'README.md'))
     for name in ('site.js', 'favicon.svg', 'og-image.png'):
         shutil.copy(os.path.join(SRC, 'assets', name), os.path.join(OUT, 'assets', name))
+    shutil.copytree(os.path.join(SRC, 'assets', 'fonts'), os.path.join(OUT, 'assets', 'fonts'))
 
     epoche = load('epoche')
     people = load('protagonisti')
@@ -668,6 +666,7 @@ def main():
     write(page, 'Mappa del sito', 'Tutte le pagine del sito, sezione per sezione.', '', sitemap_html(page, people, order, mats, discs))
 
     check_links()
+    check_external_resources()
     write_seo_files()
     print('Pagine generate: %d in %s' % (len(PAGES), OUT))
     for w in warnings:
@@ -906,6 +905,33 @@ def check_links():
                         bad.append('%s → %s (ancora mancante)' % (os.path.relpath(path, OUT), href))
     for b in sorted(set(bad)):
         warnings.append('Link rotto: ' + b)
+
+
+
+def check_external_resources():
+    """Privacy: nessuna pagina deve far scaricare al browser risorse da altri domini
+    (caratteri, fogli di stile, script, immagini, iframe), perché trasmetterebbero
+    l'indirizzo IP del visitatore a terzi. I semplici link <a href> sono ammessi.
+    Se ne trova, la build si ferma."""
+    bad = []
+    tag_re = re.compile(r'<(script|link|img|iframe|source|video|audio|embed|object)\b[^>]*>', re.I)
+    ext_re = re.compile(r'(?:src|href|srcset|data)\s*=\s*"\s*(?:https?:)?//', re.I)
+    for root, dirs, files in os.walk(OUT):
+        dirs[:] = [d for d in dirs if not d.startswith(('.', '_'))]
+        for fn in files:
+            path = os.path.join(root, fn)
+            if fn.endswith('.html'):
+                for m in tag_re.finditer(open(path, encoding='utf-8').read()):
+                    tag = m.group(0)
+                    if re.search(r'rel="(canonical|alternate)"', tag):
+                        continue  # indicazioni per i motori di ricerca, il browser non le scarica
+                    if ext_re.search(tag):
+                        bad.append('%s: %s' % (os.path.relpath(path, OUT), tag[:120]))
+            elif fn.endswith('.css'):
+                for m in re.finditer(r'(?:url\(\s*[\'"]?|@import\s+[\'"])((?:https?:)?//[^)\'"\s]+)', open(path, encoding='utf-8').read()):
+                    bad.append('%s: %s' % (os.path.relpath(path, OUT), m.group(1)))
+    if bad:
+        sys.exit('Risorse caricate da altri domini (vietate per la privacy dei visitatori):\n  ' + '\n  '.join(sorted(set(bad))))
 
 
 if __name__ == '__main__':
