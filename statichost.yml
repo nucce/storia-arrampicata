@@ -1,0 +1,4 @@
+# Pubblicazione su statichost.eu: genera il sito in _sito/ e pubblica solo quella cartella
+image: python:3.12-slim
+command: python3 _generatore/build.py _sito && rm -f _sito/README.md
+public: _sito
