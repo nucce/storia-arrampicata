@@ -241,6 +241,7 @@ def footer_html(page):
         <li><a href="{r('fonti.html')}">Fonti</a></li>
         <li><a href="{r('chi-siamo.html')}">Chi siamo</a></li>
         <li><a href="{r('mappa-del-sito.html')}">Mappa del sito</a></li>
+        <li><a href="{r('privacy.html')}">Privacy</a></li>
       </ul>
     </div>
   </div>
@@ -560,8 +561,8 @@ def main():
         main_html += '<div class="wrap" style="padding-block: clamp(40px,6vw,72px)"><ul class="rows">%s</ul></div>' % rows
         write(page, sec_title, intro, cur, main_html)
 
-    # --- Pagine singole: glossario, chi siamo ---
-    for k, cur in (('glossario', 'glossario'), ('chi-siamo', '')):
+    # --- Pagine singole: glossario, chi siamo, privacy ---
+    for k, cur in (('glossario', 'glossario'), ('chi-siamo', ''), ('privacy', '')):
         it = pagine.get(k)
         if not it:
             warnings.append('Pagina mancante: ' + k)
@@ -846,7 +847,8 @@ def sitemap_html(page, people, order, mats, discs):
     mt = li('materiali/index.html', 'Materiali e tecniche', 'idx') + ''.join(li('materiali/%s.html' % k, mats[k]['title']) for k in MATERIALI if k in mats)
     dc = li('discipline/index.html', 'Discipline', 'idx') + ''.join(li('discipline/%s.html' % k, discs[k]['title']) for k in DISCIPLINE if k in discs)
     sv = li('index.html', 'Home', 'idx') + li('linea-del-tempo.html', 'Linea del tempo') + li('glossario.html', 'Glossario') + \
-        li('fonti.html', 'Fonti') + li('chi-siamo.html', 'Chi siamo') + li('mappa-del-sito.html', 'Mappa del sito')
+        li('fonti.html', 'Fonti') + li('chi-siamo.html', 'Chi siamo') + li('mappa-del-sito.html', 'Mappa del sito') + \
+        li('privacy.html', 'Privacy')
     pm = ''
     for n, p in PHASES.items():
         pm += '<div><h3>Fase %s · %s</h3><ul class="map-list">%s</ul></div>' % (p['roman'], E(p['years']), ''.join(
@@ -856,10 +858,10 @@ def sitemap_html(page, people, order, mats, discs):
                      lede='Tutte le pagine del sito, sezione per sezione: le sei epoche, %d protagonisti, cinque approfondimenti su materiali e tecniche, sei discipline e le pagine di servizio.' % len(order), seed=13)
     return head + f'''<div class="wrap map-body">
   <div class="map-row">
-    <section class="map-sec"><h2>Epoche <span class="n">7 pagine</span></h2><ul class="map-list">{ep}</ul></section>
-    <section class="map-sec"><h2>Materiali e tecniche <span class="n">5 pagine</span></h2><ul class="map-list">{mt}</ul></section>
-    <section class="map-sec"><h2>Discipline <span class="n">7 pagine</span></h2><ul class="map-list">{dc}</ul></section>
-    <section class="map-sec"><h2>Home e servizio <span class="n">6 pagine</span></h2><ul class="map-list">{sv}</ul></section>
+    <section class="map-sec"><h2>Epoche <span class="n">{ep.count("<li")} pagine</span></h2><ul class="map-list">{ep}</ul></section>
+    <section class="map-sec"><h2>Materiali e tecniche <span class="n">{mt.count("<li")} pagine</span></h2><ul class="map-list">{mt}</ul></section>
+    <section class="map-sec"><h2>Discipline <span class="n">{dc.count("<li")} pagine</span></h2><ul class="map-list">{dc}</ul></section>
+    <section class="map-sec"><h2>Home e servizio <span class="n">{sv.count("<li")} pagine</span></h2><ul class="map-list">{sv}</ul></section>
   </div>
   <section class="map-sec">
     <h2>Protagonisti <span class="n">{len(order) + 1} pagine</span></h2>
