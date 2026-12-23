@@ -828,7 +828,7 @@ def home_html(page, people, order):
   <div class="wrap">
     <div class="sec-head">
       <h2 id="people-title">Protagonisti</h2>
-      <p>Cinquantadue profili, ciascuno collocato nella sua fase. Qualche nome per cominciare.</p>
+      <p>Cinquantaquattro profili, ciascuno collocato nella sua fase. Qualche nome per cominciare.</p>
     </div>
     <ul class="cards">{ppl}</ul>
     <div class="all"><a class="btn" href="{r('protagonisti/index.html')}">Tutti i {len(order)} profili →</a></div>
