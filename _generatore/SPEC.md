@@ -79,7 +79,7 @@ Corpo: apertura, tappe in ordine cronologico con `<h2>` per periodo, `<h2>Perch�
 - `/materiali/index.html` · `/materiali/calzature.html` · `/materiali/corde.html` · `/materiali/protezioni.html` · `/materiali/gradi.html`
 - `/discipline/index.html` · `/discipline/alpinismo.html` · `/discipline/arrampicata-libera.html` · `/discipline/sportiva.html` · `/discipline/bouldering.html` · `/discipline/free-solo.html` · `/discipline/cascate.html`
   (slug di disciplina per `disciplines:` ed `event:`: alpinismo, arrampicata-libera, sportiva, bouldering, free-solo, cascate)
-- `/protagonisti/index.html` e le 52 schede `/protagonisti/<slug>.html`:
+- `/protagonisti/index.html` e le schede `/protagonisti/<slug>.html`:
   - Fase I: jacques-balmat, edward-whymper, jean-antoine-carrel, quintino-sella
   - Fase II: albert-mummery, alexander-burgener, melchior-anderegg
   - Fase III: tita-piaz, angelo-dibona, paul-preuss, hans-dulfer, emil-solleder, willo-welzenbach, emilio-comici, mary-varale, pierre-allain, riccardo-cassin, giusto-gervasutti, anderl-heckmair
@@ -95,6 +95,10 @@ alpinismo-senza-guida, arrampicata-artificiale, arrampicata-libera, a-vista, ass
 - `BASE_URL` in build.py è l'indirizzo pubblico del sito: serve per `canonical`, anteprime social (Open Graph) e `sitemap.xml`. Se il sito cambia indirizzo (es. dominio proprio), va aggiornato lì.
 - Ogni pagina riceve title, description (dal `summary`), canonical, tag Open Graph con l'immagine `assets/og-image.png` e dati strutturati JSON-LD (WebSite in home, ProfilePage/Person per i protagonisti, WebPage altrove).
 - `sitemap.xml` è generata a ogni build con tutte le pagine.
+
+## Conteggi
+
+Il numero dei protagonisti non va mai scritto a mano: lo calcola `build.py` dalle schede presenti in `content/protagonisti/` (home, indice protagonisti, descrizioni, mappa). Nelle pagine di `content/pagine/` si usano i segnaposto `{{n_protagonisti}}` (es. 54) e `{{n_protagonisti_lettere}}` (es. cinquantaquattro); un segnaposto sconosciuto ferma la build.
 
 ## Privacy
 

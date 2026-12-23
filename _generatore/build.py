@@ -61,6 +61,34 @@ warnings = []
 
 # ---------- lettura dei contenuti ----------
 
+def numero_in_lettere(n):
+    """Numero intero da 1 a 999 scritto in lettere, in italiano (es. 54 -> cinquantaquattro)."""
+    unita = ['', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove',
+             'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici',
+             'diciassette', 'diciotto', 'diciannove']
+    decine = ['', '', 'venti', 'trenta', 'quaranta', 'cinquanta', 'sessanta', 'settanta', 'ottanta', 'novanta']
+    if not 1 <= n <= 999:
+        raise ValueError('numero fuori intervallo: %d' % n)
+    c, r = divmod(n, 100)
+    out = '' if c == 0 else ('cento' if c == 1 else unita[c] + 'cento')
+    if r < 20:
+        return out + unita[r]
+    d, u = divmod(r, 10)
+    dec = decine[d]
+    if u in (1, 8):   # ventuno, ventotto: cade la vocale finale
+        dec = dec[:-1]
+    return out + dec + ('tré' if u == 3 else unita[u])   # trentatré, con l'accento
+
+
+def segnaposti(html, valori):
+    """Sostituisce i segnaposto {{nome}} nei contenuti con i valori calcolati dal generatore."""
+    for k, v in valori.items():
+        html = html.replace('{{%s}}' % k, v)
+    m = re.search(r'\{\{[^}]*\}\}', html)
+    if m:
+        raise SystemExit('Segnaposto sconosciuto: ' + m.group(0))
+    return html
+
 def parse(path):
     with open(path, encoding='utf-8') as f:
         text = f.read()
@@ -568,7 +596,9 @@ def main():
             warnings.append('Pagina mancante: ' + k)
             continue
         page = '%s.html' % k
-        body = fix_links(it['body'], page)
+        n = len(order)
+        body = segnaposti(fix_links(it['body'], page), {
+            'n_protagonisti': str(n), 'n_protagonisti_lettere': numero_in_lettere(n)})
         extra_top = ''
         if k == 'glossario':
             body, extra_top = glossary_letters(body)
@@ -659,7 +689,7 @@ def main():
 
     # --- Home ---
     page = 'index.html'
-    write(page, SITE, "La storia dell'alpinismo e dell'arrampicata dal Monte Bianco (1786) al 9c: sei epoche, 54 protagonisti, materiali, discipline e linea del tempo.", '', home_html(page, people, order))
+    write(page, SITE, "La storia dell'alpinismo e dell'arrampicata dal Monte Bianco (1786) al 9c: sei epoche, %d protagonisti, materiali, discipline e linea del tempo." % len(order), '', home_html(page, people, order))
 
     # --- Mappa del sito ---
     page = 'mappa-del-sito.html'
@@ -828,7 +858,7 @@ def home_html(page, people, order):
   <div class="wrap">
     <div class="sec-head">
       <h2 id="people-title">Protagonisti</h2>
-      <p>Cinquantaquattro profili, ciascuno collocato nella sua fase. Qualche nome per cominciare.</p>
+      <p>{numero_in_lettere(len(order)).capitalize()} profili, ciascuno collocato nella sua fase. Qualche nome per cominciare.</p>
     </div>
     <ul class="cards">{ppl}</ul>
     <div class="all"><a class="btn" href="{r('protagonisti/index.html')}">Tutti i {len(order)} profili →</a></div>
