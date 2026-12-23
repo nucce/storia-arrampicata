@@ -1,6 +1,6 @@
 # Storia dell'arrampicata
 
-Sito statico in italiano sulla storia dell'alpinismo e dell'arrampicata: sei epoche, 52 protagonisti, materiali e tecniche, discipline, linea del tempo, glossario e fonti.
+Sito statico in italiano sulla storia dell'alpinismo e dell'arrampicata: sei epoche, i protagonisti, materiali e tecniche, discipline, linea del tempo, glossario e fonti.
 
 ## Come aprirlo
 
@@ -10,7 +10,7 @@ Apri `index.html` nel browser. Tutti i link sono relativi, quindi il sito funzio
 
 - `index.html` home
 - `epoche/` le sei fasi storiche
-- `protagonisti/` indice e 52 schede
+- `protagonisti/` indice e schede
 - `materiali/` calzature, corde, protezioni, gradi
 - `discipline/` alpinismo, arrampicata libera, sportiva, bouldering, free solo, cascate
 - `linea-del-tempo.html`, `glossario.html`, `fonti.html`, `chi-siamo.html`, `mappa-del-sito.html`
